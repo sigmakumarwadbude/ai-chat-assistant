@@ -5,9 +5,9 @@
 ## Project status
 
 - **Current phase:** Phase 2 — Chat UI and frontend architecture
-- **Current activity:** Phase 6 preparation — GitHub Actions CI
+- **Current activity:** Phase 5 & Phase 6 — Playwright E2E integration (`feature/playwright-e2e`)
 - **Overall status:** In progress
-- **Last updated:** 2026-11-27
+- **Last updated:** 2026-12-06
 - **Frontend:** Angular 22
 - **Styling:** Tailwind CSS 4
 - **Application state:** Angular Signals
@@ -15,7 +15,7 @@
 - **AI integration:** Gemini through Firebase AI Logic
 - **Unit testing:** Vitest + Angular TestBed
 - **Integration testing:** Vitest + Angular TestBed
-- **E2E testing:** Playwright (planned)
+- **E2E testing:** Playwright
 - **Code quality:** ESLint / Angular ESLint
 - **Code formatting:** Prettier
 - **CI:** GitHub Actions
@@ -149,7 +149,8 @@
 
 ### End-to-end testing
 
-- [ ] Install and configure Playwright
+- [x] Install and configure Playwright
+- [x] Add initial application load and visual snapshot E2E tests
 - [ ] Add conversation creation E2E tests
 - [ ] Add message submission E2E tests
 - [ ] Add follow-up question E2E tests
@@ -168,7 +169,7 @@
 
 ## Phase 6 — GitHub Actions CI
 
-**Status: IN PROGRESS — FEATURE BRANCH**
+**Status: IN PROGRESS — PLAYWRIGHT E2E CI INTEGRATION**
 
 ### CI foundation
 
@@ -181,10 +182,12 @@
 - [x] Create initial `.github/workflows/ci.yml`
 - [x] Configure push triggers for `main` and `develop`
 - [x] Configure pull request triggers for `main` and `develop`
+- [x] Add Playwright E2E execution and artifact uploads to `.github/workflows/ci.yml`
 - [ ] Verify Prettier check locally
 - [ ] Verify ESLint locally after final changes
 - [ ] Verify unit tests locally after final changes
 - [ ] Verify production build locally
+- [ ] Verify E2E tests locally after final changes
 
 ### CI pipeline
 
@@ -195,16 +198,21 @@
 - [ ] Verify ESLint execution
 - [ ] Verify unit and integration test execution
 - [ ] Verify Angular production build
+- [ ] Verify Playwright E2E execution in CI
 - [ ] Verify successful GitHub Actions execution
 
 ### Pull request workflow
 
-- [ ] Commit CI implementation
-- [ ] Push `feature/ci-workflow`
-- [ ] Create pull request targeting `develop`
+- [x] Commit CI implementation (`feature/ci-workflow`)
+- [x] Push `feature/ci-workflow`
+- [x] Create pull request targeting `develop`
+- [x] Merge approved pull request into `develop` (PR #3)
+- [x] Create feature branch `feature/playwright-e2e`
+- [x] Commit Playwright E2E integration and Linux/Windows baseline snapshots
+- [ ] Create pull request from `feature/playwright-e2e` targeting `develop`
 - [ ] Verify automatic CI execution
 - [ ] Fix any CI failures
-- [ ] Merge approved pull request into `develop`
+- [ ] Merge approved `feature/playwright-e2e` pull request into `develop`
 
 ---
 
@@ -235,40 +243,42 @@
 
 ## Decisions and constraints
 
-| Decision | Choice |
-|---|---|
-| Custom backend | No |
-| Angular UI library | No Angular Material |
-| Styling | Tailwind CSS 4 |
-| AI provider | Gemini |
-| Browser-to-AI integration | Firebase AI Logic |
-| App protection | Firebase App Check |
-| Browser persistence | IndexedDB |
-| Unit test runner | Vitest |
-| Angular testing utility | TestBed |
-| Integration testing | Vitest + TestBed |
-| E2E testing | Playwright |
-| Linting | Angular ESLint |
-| Formatting | Prettier |
-| Local container workflow | Docker Compose |
-| CI/CD | GitHub Actions |
-| AWS hosting | S3 + CloudFront |
-| CI/CD identity | GitHub Actions OIDC |
+| Decision                  | Choice              |
+| ------------------------- | ------------------- |
+| Custom backend            | No                  |
+| Angular UI library        | No Angular Material |
+| Styling                   | Tailwind CSS 4      |
+| AI provider               | Gemini              |
+| Browser-to-AI integration | Firebase AI Logic   |
+| App protection            | Firebase App Check  |
+| Browser persistence       | IndexedDB           |
+| Unit test runner          | Vitest              |
+| Angular testing utility   | TestBed             |
+| Integration testing       | Vitest + TestBed    |
+| E2E testing               | Playwright          |
+| Linting                   | Angular ESLint      |
+| Formatting                | Prettier            |
+| Local container workflow  | Docker Compose      |
+| CI/CD                     | GitHub Actions      |
+| AWS hosting               | S3 + CloudFront     |
+| CI/CD identity            | GitHub Actions OIDC |
 
 ---
 
 ## Change log
 
-| Date | Update |
-|---|---|
-| 2026-11-21 | Project plan and progress tracker created. |
-| 2026-11-21 | Confirmed Tailwind CSS as the styling system; Angular Material excluded. |
+| Date       | Update                                                                             |
+| ---------- | ---------------------------------------------------------------------------------- |
+| 2026-11-21 | Project plan and progress tracker created.                                         |
+| 2026-11-21 | Confirmed Tailwind CSS as the styling system; Angular Material excluded.           |
 | 2026-11-21 | Confirmed no custom backend; Gemini integration planned through Firebase AI Logic. |
-| 2026-11-21 | Added Docker development and Nginx production-container approach. |
-| 2026-11-21 | Phase 1 confirmed complete. |
-| 2026-11-27 | Updated testing strategy to Vitest and Angular TestBed. |
-| 2026-11-27 | Added unit, integration, and E2E testing levels. |
-| 2026-11-27 | Added Angular ESLint and Prettier. |
-| 2026-11-27 | Added GitHub Actions CI workflow with push and pull request triggers. |
-| 2026-11-27 | Separated GitHub Actions CI and AWS production deployment into distinct phases. |
-| 2026-11-27 | Recorded successful GitHub Pages deployment. |
+| 2026-11-21 | Added Docker development and Nginx production-container approach.                  |
+| 2026-11-21 | Phase 1 confirmed complete.                                                        |
+| 2026-11-27 | Updated testing strategy to Vitest and Angular TestBed.                            |
+| 2026-11-27 | Added unit, integration, and E2E testing levels.                                   |
+| 2026-11-27 | Added Angular ESLint and Prettier.                                                 |
+| 2026-11-27 | Added GitHub Actions CI workflow with push and pull request triggers.              |
+| 2026-11-27 | Separated GitHub Actions CI and AWS production deployment into distinct phases.    |
+| 2026-11-27 | Recorded successful GitHub Pages deployment.                                       |
+| 2026-11-27 | Merged `feature/ci-workflow` into `develop` (PR #3).                               |
+| 2026-12-06 | Integrated Playwright E2E tests, baseline snapshots, and CI E2E steps.             |
